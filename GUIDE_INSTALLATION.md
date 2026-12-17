@@ -2,7 +2,7 @@
 
 L'appli a deux morceaux, tous deux gratuits :
 - **le serveur** : un Google Sheet « Appli chargeurs CMR » avec un petit script, dans le Drive appli@sbforets.fr. Il vérifie les mots de passe et dépose les photos dans « - Reception / A TRAITER » ;
-- **l'appli** : 7 petits fichiers (dossier `site`) hébergés gratuitement sur Netlify. Les chargeurs l'ouvrent depuis un lien et l'ajoutent à leur écran d'accueil.
+- **l'appli** : le dossier `site` du dépôt GitHub, publié gratuitement par Netlify. Les chargeurs l'ouvrent depuis un lien et l'ajoutent à leur écran d'accueil.
 
 Comptez 20 minutes, une seule fois.
 
@@ -20,13 +20,13 @@ Comptez 20 minutes, une seule fois.
 
 Rechargez le Google Sheet : le menu **Appli chargeurs** apparaît, avec les onglets Chargeurs, Chantiers, Destinations et Journal.
 
-## 2. L'appli (Netlify)
+## 2. L'appli (Netlify relié au dépôt GitHub)
 
-1. Ouvrez `site/config.js` avec le Bloc-notes et remplacez `COLLER_ICI_L_URL_EXEC` par l'URL `/exec` copiée (en gardant les apostrophes).
-2. Allez sur **app.netlify.com/drop**, créez un compte gratuit, puis glissez-déposez le **dossier `site`** entier.
-3. Netlify donne une adresse du type `https://xxxx.netlify.app`. Dans *Site configuration > Change site name*, mettez par ex. `bons-sbforets` → `https://bons-sbforets.netlify.app`. C'est ce lien que vous envoyez aux chargeurs.
+1. Dans le dépôt GitHub `appli-bons-cmr`, ouvrez `site/config.js`, cliquez sur le crayon, remplacez `COLLER_ICI_L_URL_EXEC` par l'URL `/exec` copiée (en gardant les apostrophes), puis *Commit changes*.
+2. Sur **app.netlify.com**, connectez-vous avec votre compte GitHub (gratuit), puis *Add new project > Import an existing project > GitHub* et choisissez `appli-bons-cmr`. Laissez les réglages proposés (le fichier `netlify.toml` dit déjà de publier le dossier `site`) et cliquez sur *Deploy*.
+3. Netlify donne une adresse du type `https://xxxx.netlify.app`. Dans *Project configuration > Change project name*, mettez par ex. `bons-sbforets` → `https://bons-sbforets.netlify.app`. C'est ce lien que vous envoyez aux chargeurs.
 
-Pour une mise à jour plus tard : *Deploys* > glisser à nouveau le dossier `site`.
+Ensuite, chaque modification poussée sur GitHub est mise en ligne toute seule en une minute environ.
 
 ## 3. Gérer les chargeurs (dans le Google Sheet)
 
