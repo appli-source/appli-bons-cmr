@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f5d3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bons CMR">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icone-192.png">
+<title>Bons CMR – SB Forêts</title>
+<style>
+  :root { --vert:#2f5d3a; --vert2:#3f7a4d; --fond:#f4f1ea; --carte:#fff; --texte:#1e2a20; --gris:#6b7268; --rouge:#b3261e; --orange:#b86e00; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--fond); color:var(--texte); font-size:17px; }
+  header { background:var(--vert); color:#fff; padding:14px 16px calc(14px) 16px; padding-top:calc(14px + env(safe-area-inset-top)); display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:2; }
+  header h1 { font-size:19px; margin:0; font-weight:650; }
+  header small { display:block; opacity:.85; font-size:13px; font-weight:400; }
+  header button { background:transparent; border:1px solid rgba(255,255,255,.5); color:#fff; border-radius:8px; padding:6px 10px; font-size:14px; }
+  main { padding:16px; max-width:560px; margin:0 auto; padding-bottom:calc(32px + env(safe-area-inset-bottom)); }
+  .carte { background:var(--carte); border-radius:14px; padding:16px; margin-bottom:14px; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+  label { display:block; font-weight:600; margin:12px 0 6px; font-size:15px; }
+  label .opt { font-weight:400; color:var(--gris); }
+  input, select, textarea { width:100%; font-size:17px; padding:12px; border:1px solid #cfcabd; border-radius:10px; background:#fff; color:var(--texte); }
+  textarea { min-height:60px; resize:vertical; }
+  button.principal { width:100%; background:var(--vert); color:#fff; border:0; border-radius:12px; padding:16px; font-size:18px; font-weight:650; margin-top:16px; }
+  button.principal:disabled { opacity:.5; }
+  button.second { width:100%; background:#fff; color:var(--vert); border:2px solid var(--vert); border-radius:12px; padding:14px; font-size:17px; font-weight:600; margin-top:10px; }
+  .photo-btn { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; width:100%; min-height:150px; border:2px dashed var(--vert2); border-radius:14px; background:#eef4ee; color:var(--vert); font-size:18px; font-weight:650; }
+  .photo-btn svg { width:48px; height:48px; }
+  .vignettes { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:10px; }
+  .vignettes div { position:relative; }
+  .vignettes img { width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:8px; display:block; }
+  .vignettes button { position:absolute; top:4px; right:4px; background:rgba(0,0,0,.6); color:#fff; border:0; border-radius:50%; width:28px; height:28px; font-size:16px; line-height:28px; padding:0; }
+  .proches { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .proches button { border:1px solid var(--vert2); background:#fff; color:var(--vert); border-radius:20px; padding:7px 12px; font-size:14px; }
+  .proches button.actif { background:var(--vert); color:#fff; }
+  .info { color:var(--gris); font-size:14px; margin-top:6px; }
+  .msg { padding:12px; border-radius:10px; margin-bottom:14px; font-size:15px; }
+  .msg.ok { background:#e3f1e5; color:#1d4d27; }
+  .msg.err { background:#fbe7e5; color:var(--rouge); }
+  .msg.att { background:#fdf1dc; color:var(--orange); }
+  .file li { margin:6px 0; font-size:15px; }
+  .pastille { display:inline-block; min-width:22px; padding:2px 7px; border-radius:11px; background:var(--orange); color:#fff; font-size:13px; text-align:center; }
+  .cache { display:none !important; }
+  .reseau { font-size:13px; }
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Bons CMR</h1><small id="qui">SB Forêts</small></div>
+  <button id="btnDeco" class="cache">Déconnexion</button>
+</header>
+
+<main>
+  <!-- Connexion -->
+  <section id="ecranLogin" class="cache">
+    <div class="carte">
+      <p style="margin-top:0">Connectez-vous avec l'identifiant et le mot de passe donnés par SB Forêts. Il faut du réseau pour la première connexion seulement.</p>
+      <div id="loginMsg"></div>
+      <label for="ident">Identifiant</label>
+      <input id="ident" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false">
+      <label for="mdp">Mot de passe</label>
+      <input id="mdp" type="password" autocomplete="current-password">
+      <button class="principal" id="btnLogin">Se connecter</button>
+    </div>
+  </section>
+
+  <!-- Envoi d'un bon -->
+  <section id="ecranBon" class="cache">
+    <div id="etat"></div>
+    <div class="carte">
+      <button class="photo-btn" id="btnPhoto" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg>
+        <span id="txtPhoto">Photographier le bon</span>
+      </button>
+      <input id="inPhoto" type="file" accept="image/*" capture="environment" class="cache">
+      <div class="info">Bon à plat, bien éclairé, cadré en entier. Plusieurs photos si plusieurs pages.</div>
+      <div class="vignettes" id="vignettes"></div>
+    </div>
+
+    <div class="carte">
+      <label for="chantier">Chantier <span class="opt">(facultatif)</span></label>
+      <select id="chantier"><option value="">— Choisir —</option></select>
+      <div class="proches" id="proches"></div>
+      <div class="info" id="gpsInfo">Recherche de votre position…</div>
+
+      <label for="pile">N° de pile <span class="opt">(facultatif)</span></label>
+      <input id="pile" autocapitalize="characters" placeholder="ex. 2704-3JF6">
+
+      <label for="destination">Destination <span class="opt">(facultatif)</span></label>
+      <input id="destination" list="listeDest" placeholder="Client / usine">
+      <datalist id="listeDest"></datalist>
+
+      <label for="commentaire">Commentaire <span class="opt">(facultatif)</span></label>
+      <textarea id="commentaire"></textarea>
+
+      <button class="principal" id="btnEnvoyer" disabled>Envoyer</button>
+    </div>
+
+    <div class="carte" id="carteFile">
+      <strong>Envois</strong> <span class="reseau" id="reseau"></span>
+      <ul class="file" id="file"></ul>
+      <button class="second" id="btnSync">Réessayer l'envoi maintenant</button>
+    </div>
+  </section>
+</main>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
