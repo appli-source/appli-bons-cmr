@@ -1,4 +1,4 @@
-const CACHE = 'bons-cmr-v1';
+const CACHE = 'bons-cmr-v2';
 const FICHIERS = ['./', 'index.html', 'app.js', 'config.js', 'manifest.json', 'icone-192.png', 'icone-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FICHIERS)).then(() => self.skipWaiting()));
